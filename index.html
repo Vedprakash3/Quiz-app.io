@@ -1,97 +1,523 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Quiz</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #e9ecef; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .quiz-container { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 350px; text-align: center; }
-        button { display: block; width: 100%; margin: 10px 0; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; transition: 0.3s; }
-        button:hover { background-color: #0056b3; }
-        button:disabled { background-color: #ccc; cursor: not-allowed; }
-        #next-btn { background-color: #ffc107; color: black; font-weight: bold; display: none; }
-        #next-btn:hover { background-color: #e0a800; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>KBC Quiz</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:
+radial-gradient(
+circle,
+#1c0055,
+#000814
+);
+
+padding:15px;
+
+}
+
+.quiz-container{
+
+width:100%;
+max-width:500px;
+
+padding:25px;
+
+background:
+linear-gradient(
+180deg,
+#25007d,
+#020012
+);
+
+border:
+3px solid gold;
+
+border-radius:20px;
+
+box-shadow:
+0 0 30px gold;
+
+color:white;
+
+text-align:center;
+
+}
+
+h2{
+
+color:gold;
+
+margin-bottom:25px;
+
+font-size:28px;
+
+}
+
+#question{
+
+font-size:20px;
+
+line-height:1.5;
+
+margin-bottom:25px;
+
+}
+
+/* EXACT KBC OPTIONS */
+
+#options{
+
+display:grid;
+
+grid-template-columns:
+1fr 1fr;
+
+gap:14px;
+
+}
+
+.option-btn{
+
+height:70px;
+
+background:
+linear-gradient(
+90deg,
+#12005f,
+#3500aa,
+#12005f
+);
+
+border:
+3px solid gold;
+
+border-radius:
+999px;
+
+color:white;
+
+font-size:14px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:10px;
+
+transition:.3s;
+
+}
+
+.option-btn:hover{
+
+transform:
+scale(1.03);
+
+box-shadow:
+0 0 20px gold;
+
+}
+
+.correct{
+
+background:
+linear-gradient(
+90deg,
+green,
+lime
+)!important;
+
+}
+
+.wrong{
+
+background:
+linear-gradient(
+90deg,
+darkred,
+red
+)!important;
+
+}
+
+.option-btn:disabled{
+
+opacity:1;
+
+cursor:default;
+
+}
+
+#next-btn{
+
+margin-top:25px;
+
+width:100%;
+
+padding:16px;
+
+font-size:18px;
+
+font-weight:bold;
+
+background:
+
+linear-gradient(
+90deg,
+gold,
+orange
+);
+
+border:none;
+
+border-radius:999px;
+
+display:none;
+
+cursor:pointer;
+
+}
+
+#score{
+
+margin-top:20px;
+
+color:gold;
+
+font-size:22px;
+
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <div class="quiz-container">
-        <h2>Tech Quiz</h2>
-        <div id="quiz">
-            <h3 id="question">Question yahan aayega</h3>
-            <div id="options"></div>
-        </div>
-        <button id="next-btn">Next Question</button>
-        <h3 id="score" style="display: none;"></h3>
-    </div>
+<div class="quiz-container">
 
-    <script>
-        const quizData = [
-            {
-                question: "HTML ka full form kya hai?",
-                options: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyperlink Text Module Language"],
-                correct: 0
-            },
-            {
-                question: "CSS kis liye use hoti hai?",
-                options: ["Data save karne", "Styling ke liye", "Server banane"],
-                correct: 1
-            },
-            {
-                question: "JavaScript ka main use kya hai?",
-                options: ["Sirf colors change karna", "Webpage ko interactive banana", "Database create karna"],
-                correct: 1
-            }
-        ];
+<h2>
+🎯 KBC QUIZ
+</h2>
 
-        let currentQuiz = 0;
-        let score = 0;
+<div id="quiz">
 
-        const questionEl = document.getElementById('question');
-        const optionsEl = document.getElementById('options');
-        const nextBtn = document.getElementById('next-btn');
-        const scoreEl = document.getElementById('score');
+<h3 id="question">
+</h3>
 
-        function loadQuiz() {
-            optionsEl.innerHTML = '';
-            const currentQuizData = quizData[currentQuiz];
-            questionEl.innerText = currentQuizData.question;
+<div id="options">
+</div>
 
-            currentQuizData.options.forEach((option, index) => {
-                const button = document.createElement('button');
-                button.innerText = option;
-                button.onclick = () => selectAnswer(index);
-                optionsEl.appendChild(button);
-            });
-        }
+</div>
 
-        function selectAnswer(selectedIndex) {
-            if (selectedIndex === quizData[currentQuiz].correct) {
-                score++;
-            }
-            nextBtn.style.display = 'block';
-            
-            // Sabhi buttons disable kar do ek baar click hone ke baad
-            Array.from(optionsEl.children).forEach(btn => btn.disabled = true);
-        }
+<button id="next-btn">
+🔒 LOCK KIYA JAYE
+</button>
 
-        nextBtn.addEventListener('click', () => {
-            currentQuiz++;
-            if (currentQuiz < quizData.length) {
-                nextBtn.style.display = 'none';
-                loadQuiz();
-            } else {
-                document.getElementById('quiz').style.display = 'none';
-                nextBtn.style.display = 'none';
-                scoreEl.style.display = 'block';
-                scoreEl.innerText = `Quiz Over! Tumhara Score: ${score} / ${quizData.length}`;
-            }
-        });
+<h3 id="score"
+style="display:none">
+</h3>
 
-        // App start karo
-        loadQuiz();
-    </script>
+</div>
+
+<script>
+
+const quizData=[
+
+{
+
+question:
+"HTML ka full form kya hai?",
+
+options:[
+
+"Hyper Text Markup Language",
+
+"High Tech Modern Language",
+
+"Hyperlink Text Module Language",
+
+"Hyper Tool Make Language"
+
+],
+
+correct:0
+
+},
+
+{
+
+question:
+"CSS kis liye use hoti hai?",
+
+options:[
+
+"Data Save",
+
+"Styling",
+
+"Server",
+
+"Database"
+
+],
+
+correct:1
+
+},
+
+{
+
+question:
+"JavaScript ka main use kya hai?",
+
+options:[
+
+"Colors",
+
+"Interactive Banana",
+
+"Database",
+
+"Hosting"
+
+],
+
+correct:1
+
+}
+
+];
+
+let current=0;
+
+let score=0;
+
+const question=
+document.getElementById(
+"question"
+);
+
+const options=
+document.getElementById(
+"options"
+);
+
+const next=
+document.getElementById(
+"next-btn"
+);
+
+const scoreBox=
+document.getElementById(
+"score"
+);
+
+function loadQuiz(){
+
+options.innerHTML="";
+
+const q=
+quizData[
+current
+];
+
+question.innerText=
+q.question;
+
+q.options.forEach(
+(
+option,
+index
+)=>{
+
+const btn=
+document.createElement(
+"button"
+);
+
+btn.className=
+"option-btn";
+
+btn.innerHTML=
+
+`
+${String.fromCharCode(
+65+index
+)}.
+&nbsp;
+${option}
+
+`;
+
+btn.onclick=
+()=>selectAnswer(
+index
+);
+
+options.appendChild(
+btn
+);
+
+});
+
+}
+
+function selectAnswer(
+selected
+){
+
+const btns=
+[
+...options.children
+];
+
+btns.forEach(
+(
+btn,
+index
+)=>{
+
+btn.disabled=
+true;
+
+if(
+
+index===
+
+quizData[
+current
+].correct
+
+){
+
+btn.classList.add(
+"correct"
+);
+
+}
+
+if(
+
+index===selected &&
+
+selected!==
+
+quizData[
+current
+].correct
+
+){
+
+btn.classList.add(
+"wrong"
+);
+
+}
+
+});
+
+if(
+
+selected===
+
+quizData[
+current
+].correct
+
+){
+
+score++;
+
+}
+
+next.style.display=
+"block";
+
+}
+
+next.onclick=
+()=>{
+
+current++;
+
+if(
+
+current<
+quizData.length
+
+){
+
+next.style.display=
+"none";
+
+loadQuiz();
+
+}
+
+else{
+
+document
+.getElementById(
+"quiz"
+)
+.style.display=
+"none";
+
+next.style.display=
+"none";
+
+scoreBox.style.display=
+"block";
+
+scoreBox.innerHTML=
+
+`🏆 Quiz Over
+<br><br>
+
+Score:
+${score}
+
+/
+
+${quizData.length}`;
+
+}
+
+};
+
+loadQuiz();
+
+</script>
 
 </body>
 </html>
